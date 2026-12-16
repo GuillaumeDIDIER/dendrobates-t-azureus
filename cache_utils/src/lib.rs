@@ -98,6 +98,7 @@ pub fn noop<T>(_: *const T) {}
 
 #[cfg(feature = "use_std")]
 pub fn find_core_per_socket() -> u8 {
+    extern crate std;
     // FIXME error handling
     use std::process::Command;
     use std::str::from_utf8;

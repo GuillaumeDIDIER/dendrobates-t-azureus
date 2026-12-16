@@ -181,7 +181,7 @@ pub fn migrate_results<const WIDTH: u64, const N: usize>() -> Result<(), ()> {
     let mut args = args();
     args.next();
     for argument in args {
-        let r = migrate_result::<BUCKET_SIZE, BUCKET_NUMBER>(&argument);
+        let r = migrate_result::<WIDTH, N>(&argument);
         println!("{argument}: {:?}", r);
     }
     Ok(())

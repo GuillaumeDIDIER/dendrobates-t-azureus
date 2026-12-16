@@ -1,5 +1,6 @@
 #![feature(generic_const_exprs)]
 #![feature(step_trait)]
+#![feature(cfg_version)]
 #![deny(unsafe_op_in_unsafe_fn)]
 #![cfg_attr(feature = "no_std", no_std)]
 extern crate alloc;

@@ -12,7 +12,6 @@ cache_side_channel = { path = "../cache_side_channel" }
 flush_flush = { path = "../flush_flush" }
 flush_reload = { path = "../flush_reload" }
 basic_timing_cache_channel = { path = "../basic_timing_cache_channel" }
-nix = "0.29.0"
-rand = "0.8.3"
-lazy_static = "1.4.0"
-itertools = "0.13.0"
+nix = "0.32.0"
+rand = "0.10.5"
+itertools = "0.16.0"

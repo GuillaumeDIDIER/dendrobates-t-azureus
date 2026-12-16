@@ -9,8 +9,8 @@ use cache_side_channel::{restore_affinity, set_affinity, CacheStatus, ChannelHan
 use memmap2::Mmap;
 use openssl::aes::aes_ige;
 use openssl::symm::Mode;
+use rand::rng;
 use rand::seq::SliceRandom;
-use rand::thread_rng;
 use std::collections::HashMap;
 use std::fs::File;
 use std::path::Path;
@@ -85,7 +85,7 @@ pub unsafe fn attack_t_tables_poc<T: ChannelHandle>(
         .map(|offset| unsafe { base.offset(offset) })
         .collect();
 
-    addresses.shuffle(&mut thread_rng());
+    addresses.shuffle(&mut rng());
 
     let mut victims_handle = unsafe { side_channel.tcalibrate(addresses.clone()).unwrap() };
 

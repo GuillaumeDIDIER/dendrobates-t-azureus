@@ -1,7 +1,7 @@
 #![no_std] // This is a free standing program
 
 use core::fmt;
-use core::intrinsics::transmute;
+use core::mem::transmute;
 use lazy_static::lazy_static;
 use spin::Mutex;
 use volatile::Volatile;

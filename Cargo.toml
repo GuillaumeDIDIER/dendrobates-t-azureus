@@ -6,7 +6,7 @@ members = [
     "polling_serial",
     "cache_utils",
     "cpuid",
-    #"aes-t-tables",
+    #"aes-t-tables", # broken
     "covert_channels_benchmark",
     "covert_channels_evaluation",
     "cache_side_channel",

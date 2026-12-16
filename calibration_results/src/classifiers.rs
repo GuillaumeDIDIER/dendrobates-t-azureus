@@ -805,10 +805,8 @@ impl<const WIDTH: u64, const N: usize> ErrorPredictionsBuilder<WIDTH, N>
                 total_distance[i] += distance(classifiers[i].0.borrow(), classifiers[j].0.borrow())
             }
         }
-        let indexes = total_distance
-            .into_iter()
-            .enumerate()
-            .min_set_by_key(|(_, k)| *k);
+        let indexes =
+            Itertools::min_set_by_key(total_distance.into_iter().enumerate(), |(_, k)| *k);
         assert!(indexes.len() > 0);
         let index = (indexes.len() - 1) / 2;
 

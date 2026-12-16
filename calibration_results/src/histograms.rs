@@ -124,6 +124,22 @@ impl<const WIDTH: u64, const N: usize> Step for SimpleBucketU64<WIDTH, N> {
             None
         }
     }
+
+    #[cfg(version("1.94"))] // Exact version needs to be determined
+    fn forward_overflowing(start: Self, count: usize) -> (Self, bool) {
+        let (r, overflow) = Step::forward_overflowing(start.0, count);
+        if r >= N {
+            (Self(r), true)
+        } else {
+            (Self(r), overflow)
+        }
+    }
+
+    #[cfg(version("1.94"))] // Exact version needs to be determined
+    fn backward_overflowing(start: Self, count: usize) -> (Self, bool) {
+        let (r, overflow) = Step::backward_overflowing(start.0, count);
+        (Self(r), overflow)
+    }
 }
 
 /* Static Histogram */

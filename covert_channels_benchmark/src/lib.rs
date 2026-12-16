@@ -37,7 +37,7 @@ fn run_benchmark<T: CovertChannel + 'static + Clone>(
     name: &str,
     constructor: impl Fn(NumaNode, usize, usize) -> T,
     num_iter: usize,
-    num_pages: &Vec<usize>,
+    num_pages: &Vec<usize>, // Replace this with a "number of lines", and provide a memory range, which cna be preallocated with huge pages.
     old: CpuSet,
     iterate_locations: bool,
     optimize_numa: Option<NumaNode>,

@@ -16,20 +16,20 @@ test-success-exit-code = 33         # (0x10 << 1) | 1
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-x86_64 = "0.15.1"
+x86_64 = "0.15.5"
 vga_buffer = { path = "../vga_buffer" }
 polling_serial = { path = "../polling_serial" }
 volatile = "0.6.1"
-linked_list_allocator = "0.10.5"
+linked_list_allocator = "0.10.6"
 cache_utils = { path = "../cache_utils", features = ["no_std"], default-features = false }
-arrayref = "0.3.6"
+arrayref = "0.3.9"
 
 [dependencies.lazy_static]
-version = "1.4.0"
+version = "1.5.1"
 features = ["spin_no_std"]
 
 [dependencies.bootloader]
-version = "0.9.16"
+version = "0.9.35"
 features = ["sse", "map_physical_memory"]
 
 #[patch.crates-io]

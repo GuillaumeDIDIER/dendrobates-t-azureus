@@ -94,14 +94,14 @@ impl<T> TurnHandle<T> {
         result
     }
 
-    unsafe fn guard(&self) -> TurnLockGuard<T> {
+    unsafe fn guard(&self) -> TurnLockGuard<'_, T> {
         TurnLockGuard {
             handle: &*self,
             marker: PhantomData,
         }
     }
 
-    pub fn wait(&mut self) -> TurnLockGuard<T> {
+    pub fn wait(&mut self) -> TurnLockGuard<'_, T> {
         unsafe { self.raw.lock.wait(self.index) };
         // Safety: the turn lock is now held
         unsafe { self.guard() }

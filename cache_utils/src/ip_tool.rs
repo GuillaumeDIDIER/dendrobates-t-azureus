@@ -1,5 +1,6 @@
 #![cfg(feature = "use_std")]
 extern crate std;
+use std::prelude::rust_2021::*;
 
 use crate::mmap::MMappedMemory;
 use bitvec::prelude::*;

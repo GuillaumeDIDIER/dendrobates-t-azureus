@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SUDO=sudo-g5k
+SUDO=sudo
 
 echo "$0"
 abs_self=`realpath "$0"`

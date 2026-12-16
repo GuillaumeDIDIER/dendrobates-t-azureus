@@ -27,8 +27,6 @@ use chrono::Local;
 use cpuid::complex_addressing::{cache_slicing, CacheAttackSlicing};
 use cpuid::{CPUVendor, MicroArchitecture};
 use numa_utils::numa_node_of_cpu;
-use rmp_serde::Serializer;
-use serde::Serialize;
 use std::cmp::min;
 use std::collections::HashMap;
 use std::process::Command;

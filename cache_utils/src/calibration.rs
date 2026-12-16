@@ -1148,7 +1148,7 @@ mod tests {
         let mut input = HashMap::new();
         input.insert(0, "a");
         input.insert(1, "b");
-        let output = map_values(input, |c| c.to_uppercase());
+        let output = map_values(input, |c, _| c.to_uppercase());
         assert_eq!(output[&0], "A");
         assert_eq!(output[&1], "B");
     }
